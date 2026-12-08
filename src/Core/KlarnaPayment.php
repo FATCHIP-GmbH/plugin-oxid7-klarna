@@ -437,9 +437,10 @@ class KlarnaPayment extends BaseModel
     {
         $this->errors = [];
 
-        if ($this->isOrderStateChanged() || $this->paymentChanged) {
-            $this->addErrorMessage('TCKLARNA_KP_ORDER_DATA_CHANGED');
-        }
+        // if ($this->isOrderStateChanged() || $this->paymentChanged) {
+        //     $this->addErrorMessage('TCKLARNA_KP_ORDER_DATA_CHANGED');
+        // }
+
         $this->validateToken();
         $this->validateKlarnaUserData();
         $this->validateCountryAndCurrency();
