@@ -324,6 +324,16 @@ class KlarnaBaseConfig extends ShopConfiguration
                     $output['confstrs[' . $name . ']'] = $value;
                 }
             }
+            foreach ($this->getViewDataElement('confaarrs') as $arrayName => $values) {
+                if (!is_array($values)) {
+                    continue;
+                }
+                foreach ($values as $name => $value) {
+                    if (strpos($name, $fieldName) === 0) {
+                        $output['confaarrs[' . $arrayName . '][' . $name . ']'] = $value;
+                    }
+                }
+            }
         }
 
         return $output;

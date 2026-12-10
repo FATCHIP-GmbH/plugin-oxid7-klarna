@@ -195,12 +195,6 @@ $aModule = [
         ['name' => 'aKlarnaDesignKP', 'type' => 'arr', 'value' => []],
         ['name' => 'sKlarnaExpressButtonClientId', 'type' => 'str', 'value' => ''],
         ['name' => 'sKlarnaKEBMethod', 'type' => 'str', 'value' => ''],
-        ['name' => 'sKlarnaTermsConditionsURI_DE', 'type' => 'str', 'value' => ''],
-        ['name' => 'sKlarnaTermsConditionsURI_EN', 'type' => 'str', 'value' => ''],
-        ['name' => 'sKlarnaCancellationRightsURI_DE', 'type' => 'str', 'value' => ''],
-        ['name' => 'sKlarnaCancellationRightsURI_EN', 'type' => 'str', 'value' => ''],
-        ['name' => 'sKlarnaShippingDetails_DE', 'type' => 'str', 'value' => ''],
-        ['name' => 'sKlarnaShippingDetails_EN', 'type' => 'str', 'value' => ''],
     ],
     'events' => [
         'onActivate' => '\TopConcepts\Klarna\Core\KlarnaInstaller::onActivate',

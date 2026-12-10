@@ -181,8 +181,8 @@ Selector2.prototype.selectItem = function (event) {
 
     if (event.target && event.target.nodeName == "A") {
         var index = $(event.target.parentNode).index();
-        event.target.parentNode.className = 'selector__item--selected';
         this.choices.childNodes[0].className = 'selector__item';
+        event.target.parentNode.className = 'selector__item--selected';
         this.choices.insertBefore(event.target.parentNode, this.choices.childNodes[0]);                                 // move selected to the top
 
         if (this.hiddenInput) {
@@ -294,7 +294,11 @@ var MultiLangWidget = {
                 return { name: fieldName, value: decodeHtml(response[fieldName]) };
             }).bind(this)
         );
-        //console.log(configSerialized);
+        this.serializeForm();
+        var existing = this.$form.serialized;
+        configSerialized = configSerialized.filter(function (field) {
+            return !existing.some(function (item) { return item.name === field.name; });
+        });
         this.serializeForm(configSerialized);
     },
 

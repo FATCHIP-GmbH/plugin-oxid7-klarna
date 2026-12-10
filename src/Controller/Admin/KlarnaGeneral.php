@@ -26,7 +26,12 @@ class KlarnaGeneral extends KlarnaBaseConfig
     protected $_aKlarnaCountries = [];
 
     /** @inheritdoc */
-    protected $MLVars = ['sKlarnaAnonymizedProductTitle_'];
+    protected $MLVars = [
+        'sKlarnaAnonymizedProductTitle_',
+        'sKlarnaTermsConditionsURI_',
+        'sKlarnaCancellationRightsURI_',
+        'sKlarnaShippingDetails_',
+    ];
 
     /**
      * Render logic
