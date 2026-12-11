@@ -333,17 +333,18 @@
                                         <td class="fw-500">{{ translate({ ident: "GENERAL_LANGUAGE" }) }}</td>
                                         <td>
                                             <div class="input">
-                                                <div class="selector" id="anonymizedLangSelector">
+                                                <div class="selector" id="langSelector">
                                                     <div class="selector__menu">
                                                         <ul class="selector__choices">
-                                                            {% for lang in languages %}
-                                                                <li class="selector__item{% if lang.id == editlanguage %}--selected{% endif %}">
+                                                            {% for lang, olang in languages %}
+                                                                <li class="selector__item{% if lang == editlanguage %}--selected{% endif %}">
                                                                     <a href="#"
-                                                                       data-value="{{ lang.id }}">{{ lang.name }}</a>
+                                                                       data-value="{{ lang }}">{{ olang.name }}</a>
                                                                 </li>
                                                             {% endfor %}
                                                         </ul>
-                                                        <input type="hidden" value="{{ editlanguage }}">
+                                                        <input type="hidden" name="editlanguage" id="editlanguage"
+                                                               class="saveinnewlanginput" value="{{ editlanguage }}">
                                                     </div>
                                                 </div>
                                             </div>
@@ -357,7 +358,7 @@
                                             <div class="input">
                                                 {% set confVarName = "sKlarnaAnonymizedProductTitle_"|cat(lang_tag) %}
                                                 <input id="anonymized-value" type="text" class="" data-default-value=""
-                                                       name="confaarrs[aarrKlarnaAnonymizedProductTitle][{{ confVarName }}]"
+                                                       name="confstrs[{{ confVarName }}]"
                                                        value="{% if confaarrs.aarrKlarnaAnonymizedProductTitle[confVarName] != "" %}{{ confaarrs.aarrKlarnaAnonymizedProductTitle[confVarName] }}{% endif %}">
                                             </div>
                                         </td>
@@ -519,18 +520,17 @@
                                     </td>
                                     <td>
                                         <div class="input">
-                                            <div class="selector" id="langSelector">
+                                            <div class="selector" id="langSelector2">
                                                 <div class="selector__menu">
                                                     <ul class="selector__choices">
-                                                        {% for lang in languages %}
-                                                            <li class="selector__item{% if lang.id == editlanguage %}--selected{% endif %}">
-                                                                <a href="#" data-value="{{ lang.id }}">{{ lang.name }}</a>
+                                                        {% for lang, olang in languages %}
+                                                            <li class="selector__item{% if lang == editlanguage %}--selected{% endif %}">
+                                                                <a href="#" data-value="{{ lang }}">{{ olang.name }}</a>
                                                             </li>
                                                         {% endfor %}
                                                     </ul>
                                                     <input type="hidden" name="editlanguage" id="editlanguage"
-                                                           class="saveinnewlanginput"
-                                                           value="{{ editlanguage }}">
+                                                           class="saveinnewlanginput" value="{{ editlanguage }}">
                                                 </div>
                                             </div>
                                         </div>

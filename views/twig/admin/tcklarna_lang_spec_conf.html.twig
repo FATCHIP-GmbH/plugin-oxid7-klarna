@@ -14,7 +14,7 @@
                     <div class="input">
                         <input type="text" class="url-input m-lang"
                                id="klarnaConditionUri"
-                               name="confaarrs[aarrKlarnaTermsConditionsURI][{{ confVarName }}]"
+                               name="confstrs[{{ confVarName }}]"
                                value="{% if confaarrs.aarrKlarnaTermsConditionsURI[confVarName] != "" %}{{ confaarrs.aarrKlarnaTermsConditionsURI[confVarName] }}{% endif %}"
                                pattern="^(https://)?([a-zA-Z0-9]([a-zA-ZäöüÄÖÜ0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,6}.*" required>
                     </div>
@@ -33,7 +33,7 @@
                     <div class="input">
                         <input type="text" class="url-input m-lang"
                                id="klarnaCancellationUri"
-                               name="confaarrs[aarrKlarnaCancellationRightsURI][{{ confVarName }}]"
+                               name="confstrs[{{ confVarName }}]"
                                value="{% if confaarrs.aarrKlarnaCancellationRightsURI[confVarName] != "" %}{{ confaarrs.aarrKlarnaCancellationRightsURI[confVarName] }}{% endif %}"
                                pattern="^(https://)?([a-zA-Z0-9]([a-zA-ZäöüÄÖÜ0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,6}.*" required>
                     </div>
@@ -51,7 +51,7 @@
                     {% set confVarName = "sKlarnaShippingDetails_" ~ lang_tag %}
                     <div class="input">
                         <input type="text" class="m-lang"
-                               name="confaarrs[aarrKlarnaShippingDetails][{{ confVarName }}]"
+                               name="confstrs[{{ confVarName }}]"
                                value="{% if confaarrs.aarrKlarnaShippingDetails[confVarName] != "" %}{{ confaarrs.aarrKlarnaShippingDetails[confVarName] }}{% endif %}">
                     </div>
                 </td>
@@ -78,8 +78,6 @@
         klarnaSetRequiredUris();
         displayExpressButton.onchange = function () {
             klarnaSetRequiredUris();
-        }
-
         }
 
         mode_payment.onchange = function () {

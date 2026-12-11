@@ -317,21 +317,18 @@ class KlarnaBaseConfig extends ShopConfiguration
     protected function getMultiLangData()
     {
         $output = [];
+        $confaarrs = $this->getViewDataElement('confaarrs') ?: array();
 
         foreach ($this->MLVars as $fieldName) {
-            foreach ($this->getViewDataElement('confstrs') as $name => $value) {
-                if (strpos($name, $fieldName) === 0) {
-                    $output['confstrs[' . $name . ']'] = $value;
-                }
+            $settingName = 'aarr' . substr($fieldName, 1, -1);
+            $localizedSettings = $confaarrs[$settingName] ?? $confaarrs;
+            if (!is_array($localizedSettings)) {
+                continue;
             }
-            foreach ($this->getViewDataElement('confaarrs') as $arrayName => $values) {
-                if (!is_array($values)) {
-                    continue;
-                }
-                foreach ($values as $name => $value) {
-                    if (strpos($name, $fieldName) === 0) {
-                        $output['confaarrs[' . $arrayName . '][' . $name . ']'] = $value;
-                    }
+
+            foreach ($localizedSettings as $name => $value) {
+                if (is_string($name) && str_starts_with($name, $fieldName)) {
+                    $output['confstrs[' . $name . ']'] = $value;
                 }
             }
         }

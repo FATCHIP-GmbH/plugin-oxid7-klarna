@@ -154,6 +154,7 @@ FormRows.prototype.removeItem = function (event) {
 
     this.newItem.countrySelector.addItem(countryISO);
     multiLangForm.removeFormData($item);
+    multiLangUrlForm.removeFormData($item);
 };
 
 function CountrySpecificCredentialsSelector(initObject) {
@@ -183,34 +184,9 @@ multiLangForm.onInit({
     langSelectorId: 'langSelector',
     formCssSelector: 'form#myedit',
     toggleCssSelector: '#anonymized',
-    inputsCssSelector: '#anonymized-value, .m-lang',
+    inputsCssSelector: '#anonymized-value',
     dataPath: 'cl=KlarnaGeneral'
 });
-
-var anonymizedLangSelector = new Selector2({
-    id: 'anonymizedLangSelector',
-    fromOptions: false,
-    onSelect: function (selected) {
-        var value = selected.firstElementChild.getAttribute('data-value');
-        var target = multiLangForm.langSelector.choices.querySelector('a[data-value="' + value + '"]');
-        if (target) {
-            multiLangForm.langSelector.selectItem({target: target});
-        }
-    }
-});
-var selectLanguage = multiLangForm.langSelector.onSelect;
-multiLangForm.langSelector.onSelect = function (selected) {
-    selectLanguage(selected);
-    var value = selected.firstElementChild.getAttribute('data-value');
-    var target = anonymizedLangSelector.choices.querySelector('a[data-value="' + value + '"]');
-    if (target) {
-        var item = target.parentNode;
-        anonymizedLangSelector.choices.childNodes[0].className = 'selector__item';
-        item.className = 'selector__item--selected';
-        anonymizedLangSelector.choices.insertBefore(item, anonymizedLangSelector.choices.childNodes[0]);
-        anonymizedLangSelector.hiddenInput.value = value;
-    }
-};
 
 var modeSelector = new Selector2({
         id: 'modeSelector',
