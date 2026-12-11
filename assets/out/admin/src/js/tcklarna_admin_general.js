@@ -154,6 +154,7 @@ FormRows.prototype.removeItem = function (event) {
 
     this.newItem.countrySelector.addItem(countryISO);
     multiLangForm.removeFormData($item);
+    multiLangUrlForm.removeFormData($item);
 };
 
 function CountrySpecificCredentialsSelector(initObject) {
@@ -193,6 +194,10 @@ var modeSelector = new Selector2({
     }),
     b2optionSelector = new Selector2({
         id: 'b2optionSelector',
+        fromOptions: false
+    }),
+    kebmethodSelector = new Selector2({
+        id: 'kebmethodSelector',
         fromOptions: false
     }),
     accSelector = new CountrySpecificCredentialsSelector({

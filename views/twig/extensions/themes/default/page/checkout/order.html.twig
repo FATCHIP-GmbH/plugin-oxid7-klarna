@@ -7,6 +7,10 @@
         <div class="loading" style="display: none;">Loading&#8230;</div>
         <script>
             var tcKlarnaClientToken = "{{ client_token }}";
+            var kexOrderStatus = JSON.parse({{ kexOrderStatus|json_encode|raw }});
+            window.keborderpayload = JSON.parse({{ keborderpayload|json_encode|raw }});
+            var kebordertoken = "{{ oViewConf.getSessionChallengeToken() }}";
+            var kebordermd5 = "{{ oView.getDeliveryAddressMD5() }}";
         </script>
         {{ script({ include: oViewConf.getModuleUrl('tcklarna')~'out/src/js/tcklarna_payments_handler.js', priority: 12, dynamic: __oxid_include_dynamic }) }}
         {{ script({ include: "https://x.klarnacdn.net/kp/lib/v1/api.js", priority: 13, dynamic: __oxid_include_dynamic }) }}
