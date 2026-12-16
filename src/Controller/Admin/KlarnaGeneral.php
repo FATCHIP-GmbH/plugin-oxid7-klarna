@@ -11,6 +11,7 @@ use OxidEsales\Eshop\Core\Registry;
 use OxidEsales\EshopCommunity\Internal\Container\ContainerFactory;
 use OxidEsales\EshopCommunity\Internal\Framework\Database\QueryBuilderFactoryInterface;
 use OxidEsales\EshopCommunity\Internal\Framework\Module\Facade\ModuleSettingServiceInterface;
+use OxidEsales\Eshop\Application\Model\DeliverySetList;
 
 /**
  * Class Klarna_Config for module configuration in OXID backend
@@ -25,7 +26,12 @@ class KlarnaGeneral extends KlarnaBaseConfig
     protected $_aKlarnaCountries = [];
 
     /** @inheritdoc */
-    protected $MLVars = ['sKlarnaAnonymizedProductTitle_'];
+    protected $MLVars = [
+        'sKlarnaAnonymizedProductTitle_',
+        'sKlarnaTermsConditionsURI_',
+        'sKlarnaCancellationRightsURI_',
+        'sKlarnaShippingDetails_',
+    ];
 
     /**
      * Render logic
@@ -54,6 +60,8 @@ class KlarnaGeneral extends KlarnaBaseConfig
             array_diff_key($this->_aKlarnaCountries, $this->_aKlarnaCountryCreds) ?: false
         );
         $this->addTplParam('b2options', ['B2C', 'B2B', 'B2C_B2B', 'B2B_B2C']);
+
+        $this->addTplParam('kebshippingmethods', $this->getShippingMethods());
 
         return $this->_sThisTemplate;
     }
@@ -165,4 +173,27 @@ class KlarnaGeneral extends KlarnaBaseConfig
             ->get(ModuleSettingServiceInterface::class);
     }
 
+    public function getShippingMethods() {
+
+        $list = Registry::get(DeliverySetList::class);
+        $viewName = $list->getBaseObject()->getViewName();
+
+        $sql = "
+            select 
+                $viewName.*
+            from
+                $viewName
+            join
+                oxobject2payment o2p 
+                on $viewName.oxid = o2p.oxobjectid
+                and o2p.oxtype = 'oxdelset'
+            where 
+                " . $list->getBaseObject()->getSqlActiveSnippet() . "
+            order by oxpos"
+
+        ;
+        $list->selectString($sql);
+
+        return $list;
+    }
 }

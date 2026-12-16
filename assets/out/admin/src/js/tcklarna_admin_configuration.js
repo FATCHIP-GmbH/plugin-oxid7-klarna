@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-var multiLangForm = Object.create(MultiLangWidget);
+var multiLangUrlForm = Object.create(MultiLangWidget);
 
-multiLangForm.onInit({
-    langSelectorId: 'langSelector',
+multiLangUrlForm.onInit({
+    langSelectorId: 'langSelector2',
     formCssSelector: 'form#myedit',
     toggleCssSelector: null,
     inputsCssSelector: '.m-lang',
@@ -80,10 +80,10 @@ var checkEuropeanCountries = function(data, actionUrl){
 
 var deliveryAddress = $('#AllowSeparateDeliveryAddress');
 
-checkEuropeanCountries({separate_shipping_enabled: deliveryAddress.prop("checked")}, multiLangForm.$form.attr('action'));
+checkEuropeanCountries({separate_shipping_enabled: deliveryAddress.prop("checked")}, multiLangUrlForm.$form.attr('action'));
 
 deliveryAddress.on("change",function(evt) {
-    checkEuropeanCountries({separate_shipping_enabled: deliveryAddress.prop("checked")}, multiLangForm.$form.attr('action'));
+    checkEuropeanCountries({separate_shipping_enabled: deliveryAddress.prop("checked")}, multiLangUrlForm.$form.attr('action'));
 });
 
 var defaultCountrySelector = new Selector2({

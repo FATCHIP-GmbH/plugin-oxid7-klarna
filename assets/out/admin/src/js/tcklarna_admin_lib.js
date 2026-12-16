@@ -181,8 +181,8 @@ Selector2.prototype.selectItem = function (event) {
 
     if (event.target && event.target.nodeName == "A") {
         var index = $(event.target.parentNode).index();
-        event.target.parentNode.className = 'selector__item--selected';
         this.choices.childNodes[0].className = 'selector__item';
+        event.target.parentNode.className = 'selector__item--selected';
         this.choices.insertBefore(event.target.parentNode, this.choices.childNodes[0]);                                 // move selected to the top
 
         if (this.hiddenInput) {
@@ -264,15 +264,15 @@ Selector2.prototype.itemsQuantityChangedHandler = function () {
 var MultiLangWidget = {
 
     serializeForm: function(data){
-        if(!this.$form.serialized){
-            this.$form.serialized = $.extendObjectArray([], this.$form.serializeArray(), 'name');
+        if(!this.formState.serialized){
+            this.formState.serialized = $.extendObjectArray([], this.$form.serializeArray(), 'name');
         }
         if(data) {
-            this.$form.serialized = $.extendObjectArray(this.$form.serialized, data, 'name');
+            this.formState.serialized = $.extendObjectArray(this.formState.serialized, data, 'name');
         } else {
-            this.$form.serialized = $.extendObjectArray(this.$form.serialized, this.$form.serializeArray(), 'name');
+            this.formState.serialized = $.extendObjectArray(this.formState.serialized, this.$form.serializeArray(), 'name');
         }
-        //console.log(this.$form.serialized);
+        this.$form.serialized = this.formState.serialized;
     },
 
     /**
@@ -280,22 +280,37 @@ var MultiLangWidget = {
      * @path string  'cl=klarna_general', 'cl=klarna_general&fcn=someMethod'
      */
     getFullLangData: function(dataPath){
-        $.getJSON(this.$form[0].action + dataPath)
-            .done(this.mergeIntoFormData.bind(this));
         var dataLangs =  this.$form.attr('data-langs');
         // retrieve array of system languages
         this.langs = JSON.parse(dataLangs.replaceAll('&quot;', '"'));
+
+        if (!this.formState.requests[dataPath]) {
+            this.formState.requests[dataPath] = $.getJSON(this.$form[0].action + dataPath);
+        }
+        this.formState.requests[dataPath]
+            .done(this.mergeIntoFormData.bind(this));
     },
 
     mergeIntoFormData: function(response){
 
+        if (!this.formState.serialized) {
+            this.serializeForm();
+        }
         var configSerialized = Object.keys(response).map(
             (function(fieldName){
                 return { name: fieldName, value: decodeHtml(response[fieldName]) };
             }).bind(this)
         );
-        //console.log(configSerialized);
-        this.serializeForm(configSerialized);
+        for (var i = 0; configSerialized[i]; i++) {
+            var existingValue = this.formState.serialized.find(function(formData) {
+                return formData.name === configSerialized[i].name;
+            });
+            if (!existingValue) {
+                this.formState.serialized.push(configSerialized[i]);
+            }
+        }
+        this.$form.serialized = this.formState.serialized;
+        this.changeForm(this.langSelector.getSelection().firstElementChild.getAttribute('data-value'));
     },
 
     retrieveDefaultValue: function(input){
@@ -323,7 +338,7 @@ var MultiLangWidget = {
         this.$inputs.each(
             (function(i, input){
                 input.name = input.name.replace(langName, this.langs[langId].abbr.toUpperCase());
-                var inputData = this.$form.serialized.filter(byNameContains.bind(null, [input.name]));
+                var inputData = this.formState.serialized.filter(byNameContains.bind(null, [input.name]));
                 // console.log(inputData);
                 if(inputData.length > 0 && inputData[0].value !== ""){
                     input.value = inputData[0].value;
@@ -335,13 +350,17 @@ var MultiLangWidget = {
     },
 
     removeFormData: function($object){
+        if (!this.formState.serialized) {
+            this.serializeForm();
+        }
         var $inputs = $object.find('input');
         for(var i=0; $inputs[i]; i++){
-            var toRemove = this.$form.serialized.find( function(element, index, serializedForm ){
+            var toRemove = this.formState.serialized.find( function(element, index, serializedForm ){
                 return element ? element.name === this.name : null;
             }, $inputs[i]); // thisArg
-            this.$form.serialized.remove(toRemove);
+            this.formState.serialized.remove(toRemove);
         }
+        this.$form.serialized = this.formState.serialized;
     },
 
     /**
@@ -353,7 +372,7 @@ var MultiLangWidget = {
         event.preventDefault();
         var $msgBox = $('.messagebox.info');
         this.serializeForm();
-        $.post(this.$form.attr('action'), this.$form.serialized);
+        $.post(this.$form.attr('action'), this.formState.serialized);
         $msgBox.slideDown(function () {
             setTimeout(function () {
                 $msgBox.slideUp();
@@ -391,6 +410,11 @@ var MultiLangWidget = {
         this.$form = $(settings.formCssSelector);
         this.$toggle = $(settings.toggleCssSelector);
         this.$inputs =  $(settings.inputsCssSelector);
+        this.formState = this.$form.data('multiLangWidgetState');
+        if (!this.formState) {
+            this.formState = {serialized: null, requests: {}, submitHandlerBound: false};
+            this.$form.data('multiLangWidgetState', this.formState);
+        }
 
         this.langSelector = new Selector2({
             id: settings.langSelectorId,
@@ -400,6 +424,10 @@ var MultiLangWidget = {
         });
 
         this.getFullLangData(settings.dataPath);
+
+        this.$inputs.on('input change', function() {
+            this.serializeForm();
+        }.bind(this));
 
         // handle toggle switch
         if(this.$toggle.length > 0){
@@ -424,7 +452,10 @@ var MultiLangWidget = {
             this.$smbButton = this.$form.find('input[type=submit]');
             this.$smbButton.click(this.validateFormData.bind(this));
         }
-        this.$form.submit(this.submitFormData.bind(this));
+        if (!this.formState.submitHandlerBound) {
+            this.$form.submit(this.submitFormData.bind(this));
+            this.formState.submitHandlerBound = true;
+        }
     }
 };
 
