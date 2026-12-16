@@ -86,7 +86,7 @@ class KlarnaBasketComponent extends KlarnaBasketComponent_parent
         $oSession = Registry::getSession();
 
         $aKPSessionData = $oSession->getVariable('klarna_session_data');
-        if(!$aKPSessionData['client_token']) {
+        if (empty($aKPSessionData['client_token'])) {
             $oBasket    = $oSession->getBasket();
             $oUser      = $this->getUser();
 
@@ -102,34 +102,7 @@ class KlarnaBasketComponent extends KlarnaBasketComponent_parent
         }
 
         $aKPSessionData = $oSession->getVariable('klarna_session_data');
-        return $aKPSessionData['client_token'];
-    }
-
-    /**
-     * @param null $sProductId
-     * @param null $dAmount
-     * @param null $aSel
-     * @param null $aPersParam
-     * @param bool $blOverride
-     */
-    public function changebasket($sProductId = null, $dAmount = null, $aSel = null, $aPersParam = null, $blOverride = true)
-    {
-        parent::changebasket($sProductId, $dAmount, $aSel, $aPersParam, $blOverride);
-
-    }
-
-    /**
-     * @param null $sProductId
-     * @param null $dAmount
-     * @param null $aSel
-     * @param null $aPersParam
-     * @param bool $blOverride
-     */
-    public function tobasket($sProductId = null, $dAmount = null, $aSel = null, $aPersParam = null, $blOverride = false)
-    {
-        $result = parent::tobasket($sProductId, $dAmount, $aSel, $aPersParam, $blOverride);
-
-        return $result;
+        return $aKPSessionData['client_token'] ?? null;
     }
 
     public function getKebOrderPayload()

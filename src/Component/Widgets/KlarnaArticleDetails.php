@@ -21,7 +21,7 @@ use TopConcepts\Klarna\Core\KlarnaUtils;
 use OxidEsales\Eshop\Core\Registry;
 
 /**
- * Class oxw_klarna_servicemenu extends service menu widget
+ * Class KlarnaArticleDetails extends ArticleDetails
  */
 class KlarnaArticleDetails extends KlarnaArticleDetails_parent
 {
